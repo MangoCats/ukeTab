@@ -38,13 +38,14 @@ const HIDDEN_ELEMENTS = [
 const PAGE_PADDING_VERTICAL = 35;
 const PAGE_PADDING_LEFT = 8;
 
-// Tablature relative to alphaTab's defaults: line spacing 20% taller, fret numbers about 30% larger and bold
-export const TAB_LINE_SPACING_FACTOR = 1.2;
+// Tablature fret numbers about 30% larger than alphaTab's default, and bold, with line spacing 10% wider than
+// alphaTab's default: the tightest at which these numbers on adjacent strings stay clear of each other.
 export const TAB_FONT_SIZE_FACTOR = 1.3;
+export const TAB_LINE_SPACING_FACTOR = 1.1;
 
 /**
  * Settings for print rendering: SVG output drawn synchronously on the calling thread, page layout using nearly the
- * whole width, enlarged bold tablature, all black, and the given scale (1 = alphaTab's default staff size).
+ * whole width, enlarged bold tablature without rhythm stems, all black, and the given scale (1 = alphaTab's default staff size).
  */
 export function createNotationSettings(scale: number): alphaTab.Settings {
   const settings = new alphaTab.Settings();
@@ -55,6 +56,9 @@ export function createNotationSettings(scale: number): alphaTab.Settings {
   settings.display.scale = scale;
   settings.display.padding = [PAGE_PADDING_LEFT, PAGE_PADDING_VERTICAL, 0, PAGE_PADDING_VERTICAL];
   HIDDEN_ELEMENTS.forEach(element => settings.notation.elements.set(element, false));
+  // No stems, beams or rests under the tab: the notation staff above it shows the rhythm (alphaTab's automatic mode
+  // already hides them on a staff with notation and tab; this also hides them on the grand staff's tab-only staff)
+  settings.notation.rhythmMode = alphaTab.TabRhythmMode.Hidden;
 
   const resources = settings.display.resources;
   // Each Settings holds its own copy of the engraving settings, so this changes only this rendering

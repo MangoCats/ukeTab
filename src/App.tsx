@@ -575,7 +575,7 @@ export const App: React.FC = () => {
       {/* Footer (Hidden in Print) */}
       <footer className="no-print mt-8 pt-6 border-t border-slate-800/80 text-center text-xs text-slate-500 flex flex-wrap justify-between items-center gap-4">
         <div>
-          <span className="font-semibold text-slate-400">UkeTab Engine v1.0.0</span> &bull; {profile.name} Tab Creator with Traditional Rhythm Notation
+          <span className="font-semibold text-slate-400">UkeTab Engine v1.1.0</span> &bull; {profile.name} Tab Creator with Traditional Rhythm Notation
         </div>
         <div className="flex items-center gap-4 font-medium text-slate-400">
           <a href="/docs/PROJECT_SPECIFICATION.md" className="hover:text-amber-400 transition">Project Spec</a>
