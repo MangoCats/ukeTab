@@ -285,6 +285,13 @@ describe('App: printing and Guitar Pro export', () => {
     const notation = container.querySelector('.notation-print')!;
     expect(notation.getAttribute('data-mode')).toBe('grandStaff');
     expect(notation.querySelectorAll('svg').length).toBeGreaterThan(0);
+    // Each part scales to the printable width: the drawing gets a viewBox and fills its part, sized by aspect ratio
+    notation.querySelectorAll<HTMLElement>('.notation-print-part').forEach(part => {
+      expect(part.style.aspectRatio).toMatch(/^672 \/ [\d.]+$/);
+      const svg = part.querySelector('svg')!;
+      expect(svg.getAttribute('viewBox')).toMatch(/^0 0 [\d.]+ [\d.]+$/);
+      expect(svg.getAttribute('width')).toBe('100%');
+    });
     // The sample song's chords (G, Em, C, Am, D7) put it in G
     expect(meta()).toContain('Key: G major / E minor •');
     // alphaTab's credit line is drawn but marked for the print CSS to hide

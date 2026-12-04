@@ -288,10 +288,11 @@ body {
 }
 
 @media print {
+  /* 3/4in from both paper edges (the page margins below are 0.25in left, 0.5in right); NotationPrint scales to this width */
   .notation-print {
     display: block !important;
-    width: 100% !important;
-    margin: 0 !important;
+    width: calc(100% - 0.75in) !important;
+    margin: 0 0.25in 0 0.5in !important;
     background: #ffffff !important;
   }
 

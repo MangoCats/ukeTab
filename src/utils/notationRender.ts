@@ -33,9 +33,18 @@ const HIDDEN_ELEMENTS = [
   alphaTab.NotationElement.EffectTempo
 ];
 
+// Page padding in CSS pixels: alphaTab's default above and below; at the sides only enough for the rotated track
+// names (which alphaTab draws a little left of the system), so systems span nearly the whole render width
+const PAGE_PADDING_VERTICAL = 35;
+const PAGE_PADDING_LEFT = 8;
+
+// Tablature relative to alphaTab's defaults: line spacing 20% taller, fret numbers about 30% larger and bold
+export const TAB_LINE_SPACING_FACTOR = 1.2;
+export const TAB_FONT_SIZE_FACTOR = 1.3;
+
 /**
- * Settings for print rendering: SVG output drawn synchronously on the calling thread, page layout, all black, and
- * the given scale (1 = alphaTab's default staff size).
+ * Settings for print rendering: SVG output drawn synchronously on the calling thread, page layout using nearly the
+ * whole width, enlarged bold tablature, all black, and the given scale (1 = alphaTab's default staff size).
  */
 export function createNotationSettings(scale: number): alphaTab.Settings {
   const settings = new alphaTab.Settings();
@@ -44,11 +53,22 @@ export function createNotationSettings(scale: number): alphaTab.Settings {
   settings.core.useWorkers = false;
   settings.display.layoutMode = alphaTab.LayoutMode.Page;
   settings.display.scale = scale;
+  settings.display.padding = [PAGE_PADDING_LEFT, PAGE_PADDING_VERTICAL, 0, PAGE_PADDING_VERTICAL];
   HIDDEN_ELEMENTS.forEach(element => settings.notation.elements.set(element, false));
+
+  const resources = settings.display.resources;
+  // Each Settings holds its own copy of the engraving settings, so this changes only this rendering
+  resources.engravingSettings.tabLineSpacing *= TAB_LINE_SPACING_FACTOR;
+  const tabFont = resources.tablatureFont;
+  resources.tablatureFont = alphaTab.model.Font.withFamilyList(
+    tabFont.families,
+    Math.round(tabFont.size * TAB_FONT_SIZE_FACTOR),
+    tabFont.style,
+    alphaTab.model.FontWeight.Bold
+  );
 
   // Everything black, as in the tab printout (alphaTab draws bar numbers red and staff lines grey by default)
   const black = new alphaTab.model.Color(0, 0, 0, 255);
-  const resources = settings.display.resources;
   resources.staffLineColor = black;
   resources.barSeparatorColor = black;
   resources.barNumberColor = black;

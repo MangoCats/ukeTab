@@ -235,6 +235,20 @@ describe('notationRender', () => {
     }
   });
 
+  it('draws the tab 20% taller with bold fret numbers about 30% larger, and uses nearly the whole width', () => {
+    const defaults = new alphaTab.Settings().display.resources;
+    const settings = createNotationSettings(0.85);
+    const resources = settings.display.resources;
+    expect(resources.engravingSettings.tabLineSpacing).toBeCloseTo(defaults.engravingSettings.tabLineSpacing * 1.2);
+    expect(resources.tablatureFont.size).toBe(Math.round(defaults.tablatureFont.size * 1.3));
+    expect(resources.tablatureFont.weight).toBe(alphaTab.model.FontWeight.Bold);
+    // Other renderings keep alphaTab's defaults
+    expect(new alphaTab.Settings().display.resources.engravingSettings.tabLineSpacing).toBe(defaults.engravingSettings.tabLineSpacing);
+    // No right padding and only a little on the left, for the rotated track names
+    expect(settings.display.padding[0]).toBeLessThanOrEqual(10);
+    expect(settings.display.padding[2]).toBe(0);
+  });
+
   it('hides the title, tuning and tempo the print header already shows', () => {
     const settings = createNotationSettings(1);
     const doc = { ...docWith(UKULELE_PROFILE, [C_THEN_G]), title: 'Unique Title Text' };
